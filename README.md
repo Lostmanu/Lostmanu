@@ -1,7 +1,7 @@
 <h1 align="center">Hi, I'm Manuel</h1>
 
 <p align="center">
-  <b>Electronics and control engineer · Spain</b><br>
+  <b>Electronics and automation engineer · Spain</b><br>
   I measure AI evaluation suites against the papers they implement, and send the fixes.
 </p>
 
