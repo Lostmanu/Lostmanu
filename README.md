@@ -11,7 +11,7 @@ I read evaluation code next to the benchmark it claims to implement. When a scor
 
 ### Open-source fixes
 
-Eighteen merged across nine organisations, six more open.
+Twenty-two merged across twelve organisations as of 15 December 2026.
 
 | project | what was wrong | status |
 |---|---|---|
@@ -33,12 +33,18 @@ Eighteen merged across nine organisations, six more open.
 | [evalbench](https://github.com/GoogleCloudPlatform/evalbench/pull/711) (Google Cloud) | two records shared one line in the `bat-interact` example dataset, so the loader failed and the dataset could not be loaded | **merged** |
 | [physics-IQ](https://github.com/google-deepmind/physics-IQ-benchmark/pull/97) (Google DeepMind) | the README example imported the templater module under a different name from the one the script uses, so a new templater was not found, and three folder names did not match the datasets | **merged** |
 | [gh-sherpa](https://github.com/InditexTech/gh-sherpa/pull/206) (Inditex) | cropping a branch name to `max_length` could cut into the issue id, so `GH-1234` became `GH-123` and pointed to another issue; it now warns, and a new `keep_issue_id` option keeps the id whole | **merged** |
+| [docker-agent](https://github.com/docker/docker-agent/pull/5038) (Docker) | `git_log` returned `No commits found.` when `path` was a directory, even when commits touched files below it | **merged** |
+| [adk-python](https://github.com/google/adk-python/pull/7715) (Google) | `final_response_match_v2` dropped judge verdicts that were not lowercase, such as `Invalid`, so a response that most judge samples called invalid could pass | **incorporated into main** as [f9c5331](https://github.com/google/adk-python/commit/f9c5331fbc5bfb86cdbdfa2ed4f88ba62e1c49f8) |
+| [PyRIT](https://github.com/microsoft/PyRIT/pull/4715) (Microsoft) | when the target answered with a JSON string instead of a list, `VariationConverter` returned its first character instead of raising `InvalidJsonException` | **merged** |
+| [karatetools-oss](https://github.com/InditexTech/karatetools-oss/pull/272) (Inditex) | the OpenAPI generator stopped with `Duplicate key` when an operation had more than one tag | **merged** |
+| [codex-security](https://github.com/openai/codex-security/pull/2855) (OpenAI) | the Markdown exploitability report did not escape `_` in report text, so GitHub showed `__proto__` as a bold `proto` | **merged** |
 | [inspect_evals](https://github.com/UKGovernmentBEIS/inspect_evals/pull/2491) (UK AI Security Institute) | `bbh` scored answers by suffix match | open |
 | [lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness/pull/4215) (EleutherAI) | BBH few-shot answers of `(Q)` could never score | open |
 | [AIOpsLab](https://github.com/microsoft/AIOpsLab/pull/203) (Microsoft) | keyword `submit()` calls were graded as an empty answer | open |
 | [RULER](https://github.com/NVIDIA/RULER/pull/114) (NVIDIA) | five effective-length entries in the README results table did not follow the table's own threshold rule | open |
-| [adk-python](https://github.com/google/adk-python/pull/7715) (Google) | `final_response_match_v2` dropped judge verdicts that were not lowercase, such as `Invalid`, so a response that most judge samples called invalid could pass | open |
-| [karatetools-oss](https://github.com/InditexTech/karatetools-oss/pull/272) (Inditex) | the OpenAPI generator stopped with `Duplicate key` when an operation had more than one tag | open |
+| [evalbench](https://github.com/GoogleCloudPlatform/evalbench/pull/738) (Google Cloud) | a colon inside a string literal was read as a bind parameter, so a query with `LIKE '_:%:__.___'` failed before it reached the database and scored 0 | open |
+| [huggingface.js](https://github.com/huggingface/huggingface.js/pull/2941) (Hugging Face) | in `@huggingface/jinja`, a `for` loop that unpacks tuples, such as `{% for a, b in [(1, 2), (3, 4)] %}`, threw `Cannot unpack non-iterable type: TupleValue` | open |
+| [stickler](https://github.com/awslabs/stickler/pull/726) (AWS Labs) | `NumericComparator` dropped the `E` of scientific notation, so `"1.5E+3"` read as 1.53 and `"5.0E-7"` as no number | open |
 
 > "Minimal, root-cause fix with well-scoped tests." (evalscope maintainer, reviewing [#1773](https://github.com/modelscope/evalscope/pull/1773))
 
